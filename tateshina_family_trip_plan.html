@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>蓼科高原 2泊3日 家族旅行プラン</title>
+  <style>
+    :root{
+      --bg:#f6f8f5;
+      --card:#ffffff;
+      --text:#24312a;
+      --muted:#68736d;
+      --accent:#4e7a63;
+      --accent-soft:#e6f0ea;
+      --line:#dce5df;
+      --warm:#f3ead8;
+      --shadow:0 10px 28px rgba(38,60,48,.08);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;
+      background:linear-gradient(180deg,#eef5f0 0,#f7f8f5 250px);
+      color:var(--text);
+      line-height:1.7;
+    }
+    .wrap{max-width:980px;margin:0 auto;padding:24px 16px 48px}
+    .hero{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:28px;
+      box-shadow:var(--shadow);
+      margin-bottom:18px;
+    }
+    .eyebrow{font-size:.84rem;color:var(--accent);font-weight:700;letter-spacing:.08em}
+    h1{font-size:clamp(1.65rem,4vw,2.5rem);line-height:1.25;margin:.35rem 0 .6rem}
+    .lead{color:var(--muted);margin:0}
+    .summary{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:10px;
+      margin-top:20px;
+    }
+    .pill{
+      background:var(--accent-soft);
+      border-radius:14px;
+      padding:12px 14px;
+      font-size:.92rem;
+    }
+    .tabs{
+      display:flex;
+      gap:8px;
+      margin:18px 0;
+      overflow-x:auto;
+      padding-bottom:2px;
+    }
+    .tab{
+      appearance:none;
+      border:1px solid var(--line);
+      background:#fff;
+      color:var(--text);
+      border-radius:999px;
+      padding:10px 18px;
+      font-size:1rem;
+      font-weight:700;
+      cursor:pointer;
+      white-space:nowrap;
+    }
+    .tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .panel{
+      display:none;
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:24px;
+      box-shadow:var(--shadow);
+    }
+    .panel.active{display:block}
+    .day-title{display:flex;align-items:center;gap:10px;margin:0 0 6px}
+    .day-title span{font-size:1.5rem}
+    .theme{color:var(--muted);margin:0 0 22px}
+    .timeline{position:relative;margin:0;padding:0;list-style:none}
+    .timeline:before{
+      content:"";
+      position:absolute;
+      left:78px;top:8px;bottom:8px;
+      width:2px;background:var(--line)
+    }
+    .item{
+      display:grid;
+      grid-template-columns:62px 1fr;
+      gap:28px;
+      position:relative;
+      padding:0 0 22px;
+    }
+    .time{font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+    .item:after{
+      content:"";
+      position:absolute;
+      left:73px;top:7px;width:12px;height:12px;
+      border-radius:50%;background:var(--accent);border:3px solid #fff;
+      box-shadow:0 0 0 1px var(--line)
+    }
+    .event h3{margin:0 0 5px;font-size:1.06rem}
+    .event p{margin:0;color:var(--muted)}
+    .event ul{margin:.45rem 0 0;padding-left:1.25rem}
+    a{
+      color:#2f6d50;
+      text-decoration-thickness:1px;
+      text-underline-offset:3px;
+      font-weight:700;
+    }
+    .note{
+      margin-top:10px;
+      background:var(--warm);
+      border-radius:14px;
+      padding:12px 14px;
+      font-size:.92rem;
+    }
+    .footer{
+      text-align:center;
+      color:var(--muted);
+      font-size:.84rem;
+      margin-top:18px;
+    }
+    @media (max-width:700px){
+      .hero,.panel{padding:20px;border-radius:18px}
+      .summary{grid-template-columns:1fr}
+      .timeline:before{left:64px}
+      .item{grid-template-columns:50px 1fr;gap:28px}
+      .item:after{left:59px}
+    }
+    @media print{
+      body{background:#fff}
+      .tabs{display:none}
+      .panel{display:block!important;box-shadow:none;margin-bottom:16px}
+      .hero{box-shadow:none}
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">FAMILY TRIP PLAN</div>
+      <h1>蓼科高原 2泊3日 家族旅行</h1>
+      <p class="lead">鶴ヶ峰駅から車で出発。3歳・2歳の子ども2人と楽しむ、水族館・遊園地・動物ふれあい中心のプラン。</p>
+      <div class="summary">
+        <div class="pill"><strong>宿泊</strong><br>アルペンドルフ白樺 × 2泊</div>
+        <div class="pill"><strong>1日目</strong><br>水族館をメインに移動</div>
+        <div class="pill"><strong>2〜3日目</strong><br>遊園地＋動物ふれあい</div>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="日程">
+      <button class="tab active" data-tab="day1">1日目</button>
+      <button class="tab" data-tab="day2">2日目</button>
+      <button class="tab" data-tab="day3">3日目</button>
+    </nav>
+
+    <section id="day1" class="panel active">
+      <h2 class="day-title"><span>🐟</span>1日目：水族館 → アルペンドルフ白樺</h2>
+      <p class="theme">移動日なので詰め込みすぎず、水族館をこの日のメインイベントに。</p>
+      <ol class="timeline">
+        <li class="item">
+          <div class="time">9:00</div>
+          <div class="event">
+            <h3>鶴ヶ峰駅周辺を出発</h3>
+            <p>中央道方面へ。3歳・2歳なので、途中でSA/PA休憩をしっかり確保。</p>
+          </div>
+        </li>
+        <li class="item">
+          <div class="time">11:30</div>
+          <div class="event">
+            <h3>早めの昼食</h3>
+            <p>水族館到着後に空腹にならないよう、移動途中で済ませる想定。</p>
+          </div>
+        </li>
+        <li class="item">
+          <div class="time">13:30</div>
+          <div class="event">
+            <h3><a href="https://www.tateshina-aquarium.jp/" target="_blank" rel="noopener">蓼科アミューズメント水族館</a></h3>
+            <p>淡水魚を中心にゆっくり見学。水族館好きの2人が楽しめるよう、1.5〜2時間ほど確保。</p>
+          </div>
+        </li>
+        <li class="item">
+          <div class="time">15:30</div>
+          <div class="event">
+            <h3>水族館を出発</h3>
+            <p>宿へ移動。車内で少し休憩できる時間にも。</p>
+          </div>
+        </li>
+        <li class="item">
+          <div class="time">16:00</div>
+          <div class="event">
+            <h3>アルペンドルフ白樺 チェックイン</h3>
+            <p>部屋で休憩。子どもの体力が残っていれば、館内施設やお風呂をゆっくり楽しむ。</p>
+            <div class="note">初日は「観光を増やす」より、移動＋水族館だけで十分。夕方は翌日に備えて余裕を残す。</div>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="day2" class="panel">
+      <h2 class="day-title"><span>🎡</span>2日目：池の平ファミリーランド</h2>
+      <p class="theme">アトラクションと動物ふれあいを交互に入れて、3歳・2歳が飽きにくい構成に。</p>
+      <ol class="timeline">
+        <li class="item">
+          <div class="time">8:00</div>
+          <div class="event">
+            <h3>朝食</h3>
+            <p>朝は慌てず、開園時間に合わせて出発。</p>
+          </div>
+        </li>
+        <li class="item">
+          <div class="time">9:15</div>
+          <div class="event">
+            <h3>宿を出発</h3>
+            <p><a href="https://www.shirakabaresort.jp/familyland/" target="_blank" rel="noopener">池の平ファミリーランド</a>へ。</p>
+          </div>
+        </li>
+        <li class="item">
+          <div class="time">9:30</div>
+          <div class="event">
+            <h3>午前のアトラクション</h3>
+            <ul>
+              <li>メリーゴーランド</li>
+              <li>ポタのアラビアンツアー</li>
+              <li>余裕があれば、年齢・身長条件に合う乗り物をもう1つ</li>
+            </ul>
+          </div>
+        </li>
+        <li class="item">
+          <div class="time">10:30</div>
+          <div class="event">
+            <h3>動物ふれあいタイム</h3>
+            <ul>
+              <li>わくわくどうぶつ王国</li>
+              <li>うさぎ広場</li>
+              <li>可能ならエサやり体験</li>
+            </ul>
+            <div class="note">午前に「乗り物 → 動物」と切り替えることで、刺激が偏らず疲れにくい流れに。</div>
+          </div>
+        </li>
+        <li class="item">
+          <div class="time">11:30</div>
+          <div class="event">
+            <h3>早めの昼食</h3>
+            <p>混雑前に食事。食後は20〜30分ほど休憩。</p>
+          </div>
+        </li>
+        <li class="item">
+          <div class="time">13:00</div>
+          <div class="event">
+            <h3>午後のアトラクション</h3>
+            <ul>
+              <li>森林鉄道</li>
+              <li>メリーゴーランドをリピート</li>
+              <li>3歳児：条件が合えばアドベンチャーカート</li>
+              <li>身長90cm以上なら、くるくるタワーも候補</li>
+            </ul>
+          </div>
+        </li>
+        <li class="item">
+          <div class="time">14:30</div>
+          <div class="event">
+            <h3>ファミリーランドを出発</h3>
+            <p>宿に戻る車で昼寝できるくらいの余裕を持って終了。</p>
+          </div>
+        </li>
+        <li class="item">
+          <div class="time">15:00</div>
+          <div class="event">
+            <h3>宿で休憩</h3>
+            <p>元気が残っていればプール。疲れていれば部屋でのんびり。</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="day3" class="panel">
+      <h2 class="day-title"><span>🦙</span>3日目：八ヶ岳アルパカ牧場 → 帰宅</h2>
+      <p class="theme">最終日は動物ふれあいを楽しみ、昼食後は余裕を持って鶴ヶ峰へ。</p>
+      <ol class="timeline">
+        <li class="item">
+          <div class="time">8:00</div>
+          <div class="event">
+            <h3>朝食・チェックアウト準備</h3>
+            <p>荷物をまとめて早めに出発できる状態に。</p>
+          </div>
+        </li>
+        <li class="item">
+          <div class="time">9:00</div>
+          <div class="event">
+            <h3>アルペンドルフ白樺を出発</h3>
+            <p>最終日のメイン、アルパカ牧場へ。</p>
+          </div>
+        </li>
+        <li class="item">
+          <div class="time">10:00</div>
+          <div class="event">
+            <h3><a href="https://www.alpaca-farm.net/" target="_blank" rel="noopener">八ヶ岳アルパカ牧場</a></h3>
+            <ul>
+              <li>アルパカを近くで見る</li>
+              <li>ふれあい</li>
+              <li>エサやり</li>
+              <li>記念撮影</li>
+            </ul>
+            <p>滞在は1〜1.5時間ほどを目安に。</p>
+          </div>
+        </li>
+        <li class="item">
+          <div class="time">11:30</div>
+          <div class="event">
+            <h3>牧場を出発</h3>
+            <p>昼食場所へ移動。</p>
+          </div>
+        </li>
+        <li class="item">
+          <div class="time">12:00</div>
+          <div class="event">
+            <h3>昼食</h3>
+            <p>帰路に入る前にしっかり食事。子どものトイレ休憩もここで。</p>
+          </div>
+        </li>
+        <li class="item">
+          <div class="time">13:00</div>
+          <div class="event">
+            <h3>鶴ヶ峰へ出発</h3>
+            <p>渋滞や途中休憩を考えて、余裕を持った帰宅時間に。</p>
+          </div>
+        </li>
+        <li class="item">
+          <div class="time">16:00</div>
+          <div class="event">
+            <h3>鶴ヶ峰駅周辺 到着予定</h3>
+            <p>2泊3日の旅行終了。</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <div class="footer">
+      ※ 営業時間・休園日・アトラクション利用条件は旅行直前に各公式サイトでご確認ください。
+    </div>
+  </main>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const panels = document.querySelectorAll('.panel');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.tab).classList.add('active');
+        window.scrollTo({top: document.querySelector('.tabs').offsetTop - 10, behavior:'smooth'});
+      });
+    });
+  </script>
+</body>
+</html>
